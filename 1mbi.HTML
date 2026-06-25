@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Waste Segregator - BCA Project 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS Styling - Clean, Minimalistic & Modern UI without heavy images */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f7f5 0%, #e8f0e9 100%);
+            color: #333;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(46, 125, 50, 0.08);
+            border: 1px solid rgba(46, 125, 50, 0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: #1b5e20;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header h1 span {
+            color: #2e7d32;
+        }
+
+        .project-meta {
+            margin-top: 12px;
+            font-size: 16px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .team-section {
+            margin-top: 20px;
+        }
+
+        .team-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .member {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid rgba(46, 125, 50, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Dashboard Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #fdfdfd;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #edf2f7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 10px;
+        }
+
+        .card p.description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            font-size: 16px;
+            margin-bottom: 25px;
+            outline: none;
+            background-color: #fff;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn:hover {
+            background: #1b5e20;
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        /* Output Viewport styling */
+        .output-container {
+            background: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 320px;
+            position: relative;
+        }
+
+        .output-container.active-border {
+            border-style: solid;
+            border-color: #2e7d32;
+        }
+
+        #placeholderText {
+            text-align: center;
+            color: #718096;
+        }
+
+        #placeholderText i {
+            font-size: 56px;
+            color: #a0aec0;
+            margin-bottom: 15px;
+        }
+
+        .result-box {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: white;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .bg-ewaste {
+            background-color: #e53e3e;
+            box-shadow: 0 4px 10px rgba(229, 62, 62, 0.25);
+        }
+
+        .bg-blue {
+            background-color: #3182ce;
+            box-shadow: 0 4px 10px rgba(49, 130, 206, 0.25);
+        }
+
+        .bg-wet {
+            background-color: #38a169;
+            box-shadow: 0 4px 10px rgba(56, 161, 105, 0.25);
+        }
+
+        .info-row {
+            margin-bottom: 18px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2d3748;
+        }
+
+        .info-row strong {
+            color: #1a202c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .info-row i {
+            color: #4a5568;
+            width: 18px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #a0aec0;
+            border-top: 1px solid #edf2f7;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Smart AI <span>Waste Segregation Guide</span></h1>
+            <p class="project-meta">BCA 2nd Year Project | 1M1B AI for Sustainability Virtual Internship</p>
+
+            <div class="team-section">
+                <div class="team-title">Project Members</div>
+                <div class="team-members">
+                    <span class="member"><i class="fa-solid fa-user-astronaut"></i> JANANI</span>
+                    <span class="member"><i class="fa-solid fa-user-astronaut"></i> SOWMIYA</span>
+                    <span class="member"><i class="fa-solid fa-user-astronaut"></i> HARI PRIYA</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-grid">
+
+            <div class="card">
+                <div>
+                    <h3><i class="fa-solid fa-microchip"></i> IBM Granite AI Workflow</h3>
+                    <p class="description">கீழே உள்ள ஏதேனும் ஒரு கழிவுப் பொருளைத் தேர்ந்தெடுத்து, அது எவ்வாறு முறையாகப்
+                        பிரிக்கப்பட வேண்டும் என்ற துல்லியமான லாஜிக்கை அறிய பொத்தானை அழுத்தவும்.</p>
+
+                    <form id="wasteForm">
+                        <label for="wasteItem">Select a Waste Item for Classification:</label>
+                        <select id="wasteItem" required>
+                            <option value="">-- Choose an item to scan --</option>
+                            <option value="laptop">Old Laptop Battery (E-Waste)</option>
+                            <option value="smartphone">Broken Smartphone (E-Waste)</option>
+                            <option value="bottle">Plastic Water Bottle (Dry Waste)</option>
+                            <option value="newspaper">Old Newspapers (Dry Waste)</option>
+                            <option value="banana">Banana Peel / Food Scrap (Wet Waste)</option>
+                            <option value="leaves">Dry Leaves & Yard Waste (Wet Waste)</option>
+                        </select>
+                    </form>
+                </div>
+
+                <button type="button" class="btn" onclick="processAIWaste()">⚡ Run Classification</button>
+            </div>
+
+            <div id="outputBox" class="output-container">
+
+                <div id="placeholderText">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <p style="font-weight: 500;">Awaiting Input Matrix...</p>
+                    <p style="font-size: 13px; color: #a0aec0; margin-top: 5px;">Select an item from the control panel
+                        to see real-time AI results.</p>
+                </div>
+
+                <div id="resultArea" class="result-box">
+                    <div id="wasteBadge" class="badge">E-Waste</div>
+
+                    <div class="info-row">
+                        <strong><i class="fa-solid fa-circle-nodes"></i> Actionable Log:</strong>
+                        <span id="binType">Loading...</span>
+                    </div>
+
+                    <div class="info-row">
+                        <strong><i class="fa-solid fa-triangle-exclamation"></i> Ecological Risk Metrics:</strong>
+                        <span id="hazardInfo">Loading...</span>
+                    </div>
+
+                    <div class="info-row">
+                        <strong><i class="fa-solid fa-leaf"></i> United Nations SDG Vector:</strong>
+                        <span>Main Focus: SDG 12 (Responsible Consumption) & SDG 11 (Sustainable Communities)</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>&copy; 2026 AI for Sustainability Project Workspace. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Production-ready data mapping mimicking an inference response from an AI agent
+        const wasteDatabase = {
+            "laptop": {
+                category: "Hazardous E-Waste",
+                badgeClass: "bg-ewaste",
+                bin: "Deposit into Red / Dedicated E-Waste Electronic Collection Bin.",
+                hazard: "Contains toxic quantities of Lead and Mercury. Direct landfill disposal causes deep soil toxicity and violates global groundwater security protocols."
+            },
+            "smartphone": {
+                category: "Hazardous E-Waste",
+                badgeClass: "bg-ewaste",
+                bin: "Deposit into Red / Dedicated E-Waste Electronic Collection Bin.",
+                hazard: "Internal Lithium-ion battery core is prone to spontaneous thermal runaway (landfill fires), emitting concentrated airborne carcinogens."
+            },
+            "bottle": {
+                category: "Recyclable Dry Waste",
+                badgeClass: "bg-blue",
+                bin: "Deposit into Blue Non-Biodegradable Recycling Container.",
+                hazard: "Estimated decomposition cycle spans 450+ years. Breaks down into insidious microplastics that compromise land biomes and organic food chains."
+            },
+            "newspaper": {
+                category: "Recyclable Dry Waste",
+                badgeClass: "bg-blue",
+                bin: "Deposit into Blue Non-Biodegradable Recycling Container.",
+                hazard: "Low chemical hazard profile, but failure to isolate paper elements halts the sustainable circular loop, causing accelerated deforestation."
+            },
+            "banana": {
+                category: "Organic Wet Waste",
+                badgeClass: "bg-wet",
+                bin: "Deposit into Green Biodegradable Compost Bin.",
+                hazard: "When compressed tightly in local landfills alongside non-porous plastics, it undergoes anaerobic decay, producing volatile Methane gas."
+            },
+            "leaves": {
+                category: "Organic Wet Waste",
+                badgeClass: "bg-wet",
+                bin: "Deposit into Green Biodegradable Compost Bin.",
+                hazard: "Open air burning is highly hazardous to local respiratory safety, releasing dense CO2 vectors. Ideal for controlled biomass agricultural mulching."
+            }
+        };
+
+        function processAIWaste() {
+            const selectElement = document.getElementById("wasteItem");
+            const selectedValue = selectElement.value;
+
+            const placeholder = document.getElementById("placeholderText");
+            const resultArea = document.getElementById("resultArea");
+            const outputBox = document.getElementById("outputBox");
+
+            if (!selectedValue) {
+                alert("Please select a specific waste item from the dropdown before evaluating.");
+                return;
+            }
+
+            // Interface state modification
+            placeholder.style.display = "none";
+            resultArea.style.display = "block";
+            outputBox.classList.add("active-border");
+
+            // Extract values
+            const selectedData = wasteDatabase[selectedValue];
+
+            // Render details to DOM
+            const badge = document.getElementById("wasteBadge");
+            badge.innerText = selectedData.category;
+            badge.className = "badge " + selectedData.badgeClass;
+
+            document.getElementById("binType").innerText = selectedData.bin;
+            document.getElementById("hazardInfo").innerText = selectedData.hazard;
+        }
+    </script>
+</body>
+
+</html>
